@@ -106,8 +106,7 @@ main {
     margin: 0.5rem 0.5rem 0.25rem;
   }
 
-  header p,
-  .site-header p {
+  header p {
     font-size: 0.85rem;
     line-height: 1.4;
     margin: 0.25rem 0.75rem 0.5rem;
