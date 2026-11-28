@@ -91,11 +91,10 @@ main {
   }
 
   .site-nav a {
-    min-height: 0;
-    height: auto;
-    line-height: 1;
+    height: 2.75rem;
+    line-height: 2.75rem;
     font-size: 0.6rem;
-    padding: 0.4 rem 0.6rem 0.2rem;
+    padding: 0 0.6rem;
   }
 
   .frame {
