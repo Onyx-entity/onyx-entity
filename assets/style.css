@@ -60,14 +60,46 @@ main {
   background-size: 100% 80px, 100% 80px;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+/* Phone rules */
+@media (max-width: 600px) {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
-img, svg, video {
-  max-width: 100%;
-  height: auto;
+  img, svg, video {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  body {
+    background-image: none;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("/images/background.svg") center bottom / cover no-repeat;
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-nav a {
+    min-height: 44px;
+    font-size: 0.6rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .frame {
+    grid-template-columns: 1fr;
+  }
 }
+/* End of phone rules */
 
 a {
   color: #1a5f7a;
