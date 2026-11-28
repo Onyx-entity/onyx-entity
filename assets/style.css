@@ -115,7 +115,7 @@ main {
     font-size: 0.6rem;
     line-height: 1.4;
     margin: 0.75rem auto 0.5rem auto;
-    max-width: 56ch;
+    max-width: 50ch;
     text-wrap: balance;
   }
 
