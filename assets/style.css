@@ -60,6 +60,15 @@ main {
   background-size: 100% 80px, 100% 80px;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
 a {
   color: #1a5f7a;
 }
