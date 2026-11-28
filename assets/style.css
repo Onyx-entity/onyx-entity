@@ -116,7 +116,6 @@ main {
     line-height: 1.4;
     margin: 0.75rem auto 0.5rem auto;
     max-width: 50ch;
-    text-wrap: balance;
   }
 
 }
