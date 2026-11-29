@@ -121,11 +121,15 @@ main {
 
   main, .blog-main, .resources-main, .kindred-main {
     margin-top: 0.5rem;
-    margin-bottom: 4rem;
+    margin-bottom: 1rem;
   }
 
   main h2 {
     font-size: 1.2rem;
+  }
+
+  footer {
+    margin-bottom: 7rem;
   }
 
 }
