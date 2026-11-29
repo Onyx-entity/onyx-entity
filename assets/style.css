@@ -119,8 +119,9 @@ main {
     max-width: 55ch;
   }
 
-  main, .resources-main, .kindred-main {
+  main, .blog-main, .resources-main, .kindred-main {
     margin-top: 0.5rem;
+    margin-bottom: 4rem;
   }
 
   main h2 {
