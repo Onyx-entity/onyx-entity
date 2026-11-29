@@ -88,6 +88,7 @@ main {
   .site-nav {
     flex-wrap: wrap;
     gap: 0.5rem;
+    padding-bottom: 0.25rem;
   }
 
   .site-nav a {
@@ -102,7 +103,7 @@ main {
     grid-template-columns: 1fr;
   }
 
-  h1 {
+  header h1 {
     display: inline-block;
     background-color: #000000;
     padding: 0.25rem 0.5rem;
@@ -116,6 +117,10 @@ main {
     line-height: 1.4;
     margin: 0.75rem auto 0.5rem auto;
     max-width: 55ch;
+  }
+
+  main, .resources-main, .kindred-main {
+    margin-top: 0.5rem;
   }
 
   main h2 {
