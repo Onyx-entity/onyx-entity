@@ -1,33 +1,43 @@
+---
+layout: none
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ Onyx World }}</title>
-  <link rel="stylesheet" href="{{ 'assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="icon" href="{{ 'assets/images/favicon.png' | relative_url }}" sizes="any">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | Onyx World</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 </head>
 <body>
-  
+
   <header>
     <h1>Onyx World</h1>
     <p>Welcome to my mystical realm of curiosities and absurdities. Enjoy your stay and please don't forget to flush.</p>
   </header>
 
-  <nav class="site-nav">
+  <nav class="site-nav" aria-label="Main">
     <a href="/">Home</a>
     <a href="/blog/">Blog</a>
     <a href="/resources/">Resources</a>
     <a href="/kindred/">Kindred</a>
   </nav>
-       
+
   <main>
     <article>
-      <h1>{{ page.title }}</h1>
-      <p>{{ page.date | date: "%-d %B %Y" }}</p>
+      <h2>{{ page.title }}</h2>
+      <p>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      </p>
       {{ content }}
     </article>
   </main>
+
+  <footer>
+    <p>© 2026 Onyx World. All rights reserved.</p>
+  </footer>
 
 </body>
 </html>

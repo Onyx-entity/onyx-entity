@@ -7,64 +7,65 @@ permalink: /blog/
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Onyx World</title>
-  <link rel="stylesheet" href="{{ 'assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="icon" href="{{ 'assets/images/favicon.png' | relative_url }}" sizes="any">  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Onyx World</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 </head>
 <body>
-    
+
   <header>
     <h1>Onyx World</h1>
     <p>Welcome to my mystical realm of curiosities and absurdities. Enjoy your stay and please don't forget to flush.</p>
   </header>
 
-  <nav class="site-nav">
+  <nav class="site-nav" aria-label="Main">
     <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
+    <a href="/blog/" aria-current="page">Blog</a>
     <a href="/resources/">Resources</a>
     <a href="/kindred/">Kindred</a>
   </nav>
-  
+
   <main class="blog-main">
     <section class="post-carousel" aria-labelledby="posts-heading">
-        <h2 id="posts-heading">Blog</h2>
+      <h2 id="posts-heading">Blog</h2>
 
-        <button id="prevBtn" class="carousel-btn post-carousel__btn post-carousel__btn--prev" type="button" aria-label="Scroll to newer posts">
-          <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-            <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
-          </svg>
-        </button>
+      <button id="prevBtn" class="carousel-btn post-carousel__btn post-carousel__btn--prev" type="button" aria-label="Scroll to newer posts">
+        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
+        </svg>
+      </button>
 
-        <ul class="post-carousel__track" tabindex="0" aria-label="Blog posts">
-            {% for post in site.posts %}
-            {% assign words = post.content | strip_html | number_of_words %}
-            {% assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 %}
-            <li class="card post-card">
-                <a href="{{ post.url | relative_url }}">
-                    <div class="post-card__inner">
-                        <p class="post-card__date">
-                            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
-                        </p>
-                        <div>
-                            <h3>{{ post.title }}</h3>
-                            <p class="post-card__meta">{{ minutes }} min read</p>
-                        </div>
-                    </div>
-                </a>
-            </li>
-            {% endfor %}
-        </ul>
+      <ul class="post-carousel__track" tabindex="0" aria-label="Blog posts">
+        {% for post in site.posts %}
+        {% assign words = post.content | strip_html | number_of_words %}
+        {% assign minutes = words | divided_by: 200.0 | ceil | at_least: 1 %}
+        <li class="card post-card">
+          <a href="{{ post.url | relative_url }}">
+            <div class="post-card__inner">
+              <p class="post-card__date">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+              </p>
+              <div>
+                <h3>{{ post.title }}</h3>
+                <p class="post-card__meta">{{ minutes }} min read</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
 
-        <div class="post-scrollbar" id="postScrollbar" aria-hidden="true">
-            <div class="post-scrollbar__thumb" id="postThumb"></div>
-        </div>
+      <div class="post-scrollbar" id="postScrollbar" aria-hidden="true">
+        <div class="post-scrollbar__thumb" id="postThumb"></div>
+      </div>
 
-        <button id="nextBtn" class="carousel-btn post-carousel__btn post-carousel__btn--next" type="button" aria-label="Scroll to older posts">
-          <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-            <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
-          </svg>
-        </button>
+      <button id="nextBtn" class="carousel-btn post-carousel__btn post-carousel__btn--next" type="button" aria-label="Scroll to older posts">
+        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
+        </svg>
+      </button>
     </section>
   </main>
 
@@ -73,82 +74,101 @@ permalink: /blog/
   </footer>
 
   <script>
+  (function () {
     const postTrack = document.querySelector('.post-carousel__track');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const postScrollbar = document.getElementById('postScrollbar');
     const postThumb = document.getElementById('postThumb');
 
+    if (!postTrack || !prevBtn || !nextBtn || !postScrollbar || !postThumb) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+    // Hide controls entirely when there are no posts to scroll through
+    if (!postTrack.querySelector('.post-card')) {
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      postScrollbar.hidden = true;
+      return;
+    }
+
     function scrollStep() {
-        const card = postTrack.querySelector('.post-card');
-        const gap = parseFloat(getComputedStyle(postTrack).rowGap) || 0;
-        return card.offsetHeight + gap;
+      const card = postTrack.querySelector('.post-card');
+      if (!card) return 0;
+      const gap = parseFloat(getComputedStyle(postTrack).rowGap) || 0;
+      return card.offsetHeight + gap;
     }
 
     prevBtn.addEventListener('click', () => {
-        postTrack.scrollBy({ top: -scrollStep(), behavior: 'smooth' });
+      postTrack.scrollBy({ top: -scrollStep(), behavior: scrollBehavior });
     });
 
     nextBtn.addEventListener('click', () => {
-        postTrack.scrollBy({ top: scrollStep(), behavior: 'smooth' });
+      postTrack.scrollBy({ top: scrollStep(), behavior: scrollBehavior });
     });
 
     function updateButtons() {
-        const maxScroll = postTrack.scrollHeight - postTrack.clientHeight;
-        prevBtn.disabled = postTrack.scrollTop <= 1;
-        nextBtn.disabled = postTrack.scrollTop >= maxScroll - 1;
+      const maxScroll = postTrack.scrollHeight - postTrack.clientHeight;
+      prevBtn.disabled = postTrack.scrollTop <= 1;
+      nextBtn.disabled = postTrack.scrollTop >= maxScroll - 1;
     }
 
     function updatePostThumb() {
-        const trackHeight = postTrack.clientHeight;
-        const contentHeight = postTrack.scrollHeight;
-        const railHeight = postScrollbar.clientHeight - 4;
-        const minThumb = 24;
+      const trackHeight = postTrack.clientHeight;
+      const contentHeight = postTrack.scrollHeight;
+      const railHeight = postScrollbar.clientHeight - 4;
+      const minThumb = 24;
 
-        if (contentHeight <= trackHeight) {
+      if (contentHeight <= trackHeight || railHeight <= 0) {
         postThumb.style.display = 'none';
         return;
-        }
-        postThumb.style.display = 'block';
+      }
+      postThumb.style.display = 'block';
 
-        const thumbHeight = Math.max(minThumb, (trackHeight / contentHeight) * railHeight);
-        const maxScroll = contentHeight - trackHeight;
-        const maxThumbTop = railHeight - thumbHeight;
-        const thumbTop = (postTrack.scrollTop / maxScroll) * maxThumbTop;
+      const thumbHeight = Math.max(minThumb, (trackHeight / contentHeight) * railHeight);
+      const maxScroll = contentHeight - trackHeight;
+      const maxThumbTop = railHeight - thumbHeight;
+      const thumbTop = (postTrack.scrollTop / maxScroll) * maxThumbTop;
 
-        postThumb.style.height = thumbHeight + 'px';
-        postThumb.style.transform = `translateY(${thumbTop}px)`;
+      postThumb.style.height = thumbHeight + 'px';
+      postThumb.style.transform = `translateY(${thumbTop}px)`;
     }
 
     function scrollToRailPosition(clientY) {
-        const rect = postScrollbar.getBoundingClientRect();
-        const ratio = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
-        const maxScroll = postTrack.scrollHeight - postTrack.clientHeight;
-        postTrack.scrollTop = ratio * maxScroll;
+      const rect = postScrollbar.getBoundingClientRect();
+      if (rect.height <= 0) return;
+      const ratio = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
+      const maxScroll = postTrack.scrollHeight - postTrack.clientHeight;
+      postTrack.scrollTop = Math.round(ratio * maxScroll);
     }
 
     let dragging = false;
     postScrollbar.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        postScrollbar.setPointerCapture(e.pointerId);
-        scrollToRailPosition(e.clientY);
+      dragging = true;
+      postScrollbar.setPointerCapture(e.pointerId);
+      scrollToRailPosition(e.clientY);
     });
     postScrollbar.addEventListener('pointermove', (e) => {
-        if (dragging) scrollToRailPosition(e.clientY);
+      if (dragging) scrollToRailPosition(e.clientY);
     });
     postScrollbar.addEventListener('pointerup', () => { dragging = false; });
+    postScrollbar.addEventListener('pointercancel', () => { dragging = false; });
 
     postTrack.addEventListener('scroll', () => {
-        updateButtons();
-        updatePostThumb();
+      updateButtons();
+      updatePostThumb();
     }, { passive: true });
+
     window.addEventListener('resize', () => {
-        updateButtons();
-        updatePostThumb();
+      updateButtons();
+      updatePostThumb();
     });
 
     updateButtons();
     updatePostThumb();
+  })();
   </script>
 
 </body>

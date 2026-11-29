@@ -7,13 +7,14 @@ permalink: /resources/
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Onyx World</title>
-  <link rel="stylesheet" href="{{ 'assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="icon" href="{{ 'assets/images/favicon.png' | relative_url }}" sizes="any">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources | Onyx World</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 </head>
 <body>
-    
+
   <header>
     <h1>Onyx World</h1>
     <p>Welcome to my mystical realm of curiosities and absurdities. Enjoy your stay and please don't forget to flush.</p>
@@ -28,11 +29,11 @@ permalink: /resources/
 
   <main class="resources-main">
     <section class="resources" aria-labelledby="resources-heading">
-      <h2 id="resources-heading">Resources</h2>
+      <h2 id="resources-heading" class="resources-heading">Resources</h2>
 
-      <div class="resources-frame">
+      <div class="resources-frame" data-scroll-root>
 
-        <nav class="resources-index site-nav">
+        <nav class="resources-index site-nav" aria-label="Resource categories">
           <ul>
             {% assign groups = site.data.resources | group_by: "category" %}
             {% for group in groups %}
@@ -41,16 +42,16 @@ permalink: /resources/
           </ul>
         </nav>
 
-        <div class="resources-scroll" id="resourcesScroll" tabindex="0">
+        <div class="resources-scroll" data-scroll-track tabindex="0">
           {% for group in groups %}
           <details class="resource-group" id="{{ group.name | slugify }}" open>
-            <summary><h2>{{ group.name }}</h2></summary>
+            <summary><h3>{{ group.name }}</h3></summary>
             <ul class="resource-list">
               {% for item in group.items %}
               <li class="resource-entry">
                 <div class="resource-entry__inner">
                   {% if item.image %}
-                    <img src="{{ item.image | relative_url }}" alt="" class="resource-entry__image">
+                  <img src="{{ item.image | relative_url }}" alt="" class="resource-entry__image">
                   {% endif %}
                   <div>
                     <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
@@ -65,20 +66,20 @@ permalink: /resources/
           {% endfor %}
         </div>
 
-        <button type="button" class="carousel-btn post-carousel__btn--prev" id="resourcesPrev" aria-label="Scroll up">
+        <button type="button" class="carousel-btn post-carousel__btn--prev" data-scroll-prev aria-label="Scroll up">
           <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
             <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
           </svg>
         </button>
 
-        <button type="button" class="carousel-btn post-carousel__btn--next" id="resourcesNext" aria-label="Scroll down">
+        <button type="button" class="carousel-btn post-carousel__btn--next" data-scroll-next aria-label="Scroll down">
           <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
             <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
           </svg>
         </button>
 
-        <div class="post-scrollbar" id="resourcesRail" aria-hidden="true">
-          <div class="post-scrollbar__thumb"></div>
+        <div class="post-scrollbar" data-scroll-rail aria-hidden="true">
+          <div class="post-scrollbar__thumb" data-scroll-thumb></div>
         </div>
 
       </div>
@@ -89,145 +90,7 @@ permalink: /resources/
     <p>© 2026 Onyx World. All rights reserved.</p>
   </footer>
 
-  <script>
-    const postTrack = document.getElementById('resourcesScroll');
-    const prevBtn = document.getElementById('resourcesPrev');
-    const nextBtn = document.getElementById('resourcesNext');
-    const postScrollbar = document.getElementById('resourcesRail');
-    const postThumb = postScrollbar.querySelector('.post-scrollbar__thumb');
-
-    const SCROLL_DURATION = 400;
-    const WHEEL_FACTOR = 0.7;
-    let animFrame = null;
-    let scrollTarget = 0;
-
-    function scrollStep() {
-        return postTrack.clientHeight * 0.4;
-    }
-
-    function maxScrollTop() {
-        return postTrack.scrollHeight - postTrack.clientHeight;
-    }
-
-    function currentBase() {
-        return animFrame ? scrollTarget : postTrack.scrollTop;
-    }
-
-    function stopAnimation() {
-        cancelAnimationFrame(animFrame);
-        animFrame = null;
-        postTrack.style.scrollBehavior = '';
-    }
-
-    function animateTo(target, duration = SCROLL_DURATION) {
-        cancelAnimationFrame(animFrame);
-        scrollTarget = Math.min(Math.max(target, 0), maxScrollTop());
-        const start = postTrack.scrollTop;
-        const change = scrollTarget - start;
-        const startTime = performance.now();
-        postTrack.style.scrollBehavior = 'auto';
-
-        function step(now) {
-            const t = Math.min((now - startTime) / duration, 1);
-            const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
-            postTrack.scrollTop = Math.round(start + change * eased);
-            if (t < 1) {
-                animFrame = requestAnimationFrame(step);
-            } else {
-                animFrame = null;
-                postTrack.style.scrollBehavior = '';
-            }
-        }
-        animFrame = requestAnimationFrame(step);
-    }
-
-    prevBtn.addEventListener('click', () => {
-        animateTo(currentBase() - scrollStep());
-    });
-
-    nextBtn.addEventListener('click', () => {
-        animateTo(currentBase() + scrollStep());
-    });
-
-    postTrack.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        let delta = e.deltaY;
-        if (e.deltaMode === 1) delta *= 16;
-        else if (e.deltaMode === 2) delta *= postTrack.clientHeight;
-        animateTo(currentBase() + delta * WHEEL_FACTOR);
-    }, { passive: false });
-
-    postTrack.addEventListener('keydown', (e) => {
-        const page = scrollStep();
-        const keyOffsets = {
-            ArrowDown: 60,
-            ArrowUp: -60,
-            PageDown: page,
-            PageUp: -page,
-            ' ': page
-        };
-        if (!(e.key in keyOffsets)) return;
-        e.preventDefault();
-        animateTo(currentBase() + keyOffsets[e.key]);
-    });
-
-    function updateButtons() {
-        const maxScroll = maxScrollTop();
-        prevBtn.disabled = postTrack.scrollTop <= 1;
-        nextBtn.disabled = postTrack.scrollTop >= maxScroll - 1;
-    }
-
-    function updatePostThumb() {
-        const trackHeight = postTrack.clientHeight;
-        const contentHeight = postTrack.scrollHeight;
-        const railHeight = postScrollbar.clientHeight - 4;
-        const minThumb = 24;
-
-        if (contentHeight <= trackHeight) {
-            postThumb.style.display = 'none';
-            return;
-        }
-        postThumb.style.display = 'block';
-
-        const thumbHeight = Math.max(minThumb, (trackHeight / contentHeight) * railHeight);
-        const maxScroll = contentHeight - trackHeight;
-        const maxThumbTop = railHeight - thumbHeight;
-        const thumbTop = (postTrack.scrollTop / maxScroll) * maxThumbTop;
-
-        postThumb.style.height = thumbHeight + 'px';
-        postThumb.style.transform = `translateY(${thumbTop}px)`;
-    }
-
-    function scrollToRailPosition(clientY) {
-        const rect = postScrollbar.getBoundingClientRect();
-        const ratio = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
-        postTrack.scrollTop = ratio * maxScrollTop();
-    }
-
-    let dragging = false;
-    postScrollbar.addEventListener('pointerdown', (e) => {
-        stopAnimation();
-        dragging = true;
-        postScrollbar.setPointerCapture(e.pointerId);
-        scrollToRailPosition(e.clientY);
-    });
-    postScrollbar.addEventListener('pointermove', (e) => {
-        if (dragging) scrollToRailPosition(e.clientY);
-    });
-    postScrollbar.addEventListener('pointerup', () => { dragging = false; });
-
-    postTrack.addEventListener('scroll', () => {
-        updateButtons();
-        updatePostThumb();
-    }, { passive: true });
-    window.addEventListener('resize', () => {
-        updateButtons();
-        updatePostThumb();
-    });
-
-    updateButtons();
-    updatePostThumb();
-  </script>
+  <script src="{{ '/assets/js/scroll-list.js' | relative_url }}" defer></script>
 
 </body>
-</html>  
+</html>
