@@ -118,6 +118,10 @@ main {
     max-width: 55ch;
   }
 
+  main h2 {
+    font-size: 1.1rem;
+  }
+
 }
 /* End of phone rules */
 
