@@ -27,60 +27,62 @@ permalink: /resources/
   </nav>
 
   <main class="resources-main">
-    <h2 class="resources-heading">Resources</h2>
+    <section class="resources" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Resources</h2>
 
-    <div class="resources-frame">
+      <div class="resources-frame">
 
-      <nav class="resources-index site-nav">
-        <ul>
-          {% assign groups = site.data.resources | group_by: "category" %}
-          {% for group in groups %}
-          <li><a href="#{{ group.name | slugify }}">{{ group.name }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-
-      <div class="resources-scroll" id="resourcesScroll" tabindex="0">
-        {% for group in groups %}
-        <details class="resource-group" id="{{ group.name | slugify }}" open>
-          <summary><h2>{{ group.name }}</h2></summary>
-          <ul class="resource-list">
-            {% for item in group.items %}
-            <li class="resource-entry">
-              <div class="resource-entry__inner">
-                {% if item.image %}
-                  <img src="{{ item.image | relative_url }}" alt="" class="resource-entry__image">
-                {% endif %}
-                <div>
-                  <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
-                  <p>{{ item.description }}</p>
-                  {% if item.checked %}<small>Last checked: {{ item.checked }}</small>{% endif %}
-                </div>
-              </div>
-            </li>
+        <nav class="resources-index site-nav">
+          <ul>
+            {% assign groups = site.data.resources | group_by: "category" %}
+            {% for group in groups %}
+            <li><a href="#{{ group.name | slugify }}">{{ group.name }}</a></li>
             {% endfor %}
           </ul>
-        </details>
-        {% endfor %}
+        </nav>
+
+        <div class="resources-scroll" id="resourcesScroll" tabindex="0">
+          {% for group in groups %}
+          <details class="resource-group" id="{{ group.name | slugify }}" open>
+            <summary><h2>{{ group.name }}</h2></summary>
+            <ul class="resource-list">
+              {% for item in group.items %}
+              <li class="resource-entry">
+                <div class="resource-entry__inner">
+                  {% if item.image %}
+                    <img src="{{ item.image | relative_url }}" alt="" class="resource-entry__image">
+                  {% endif %}
+                  <div>
+                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                    <p>{{ item.description }}</p>
+                    {% if item.checked %}<small>Last checked: {{ item.checked }}</small>{% endif %}
+                  </div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </details>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="carousel-btn post-carousel__btn--prev" id="resourcesPrev" aria-label="Scroll up">
+          <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+            <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="carousel-btn post-carousel__btn--next" id="resourcesNext" aria-label="Scroll down">
+          <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+            <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
+          </svg>
+        </button>
+
+        <div class="post-scrollbar" id="resourcesRail" aria-hidden="true">
+          <div class="post-scrollbar__thumb"></div>
+        </div>
+
       </div>
-
-      <button type="button" class="carousel-btn post-carousel__btn--prev" id="resourcesPrev" aria-label="Scroll up">
-        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
-        </svg>
-      </button>
-
-      <button type="button" class="carousel-btn post-carousel__btn--next" id="resourcesNext" aria-label="Scroll down">
-        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
-        </svg>
-      </button>
-
-      <div class="post-scrollbar" id="resourcesRail" aria-hidden="true">
-        <div class="post-scrollbar__thumb"></div>
-      </div>
-
-    </div>
+    </section>
   </main>
 
   <footer>
