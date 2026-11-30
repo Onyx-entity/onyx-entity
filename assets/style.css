@@ -353,7 +353,7 @@ footer {
 .kindred-btn--prev {
   position: absolute;
   top: -1rem;
-  right: -2.5rem;
+  right: -3.5rem;
   z-index: 11;
 }
 
@@ -361,7 +361,7 @@ footer {
 .kindred-btn--next {
   position: absolute;
   bottom: -1.5rem;
-  right: -2.5rem;
+  right: -3.5rem;
   z-index: 3;
 }
 
@@ -369,6 +369,10 @@ footer {
 .post-carousel__btn--next svg {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.post-scrollbar {
+  right: -2.4rem;
 }
 
 .post-carousel .post-scrollbar {
@@ -383,8 +387,8 @@ footer {
     url("/assets/images/top-gems.svg"),
     url("/assets/images/top-gems.svg");
   background-repeat: no-repeat, no-repeat;
-  background-position: calc(50% - 1.5rem) top, calc(50% - 1.5rem) calc(100% + 16px);
-  background-size: calc(100% - 3rem) 80px, calc(100% - 3rem) 80px;
+  background-position: calc(50% - 0.5rem) top, calc(50% - 0.5rem) calc(100% + 16px);
+  background-size: auto 80px, auto 80px;
 }
 
 .blog-main::before {
@@ -393,7 +397,7 @@ footer {
   top: 0;
   bottom: 0;
   left: calc(-1 * var(--panel-bleed));
-  right: -1rem;
+  right: -2rem;
   z-index: -1;
   background-color: #E7DEFF;
   border-radius: 8px;
