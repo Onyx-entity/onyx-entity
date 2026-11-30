@@ -201,7 +201,7 @@ footer {
 .card-body {
   flex: 0 0 auto;
   min-height: 0;
-  overflow: hidden
+  overflow: hidden;
   padding: 0.5rem 1rem;
 }
 
@@ -349,26 +349,32 @@ footer {
   outline-offset: 2px;
 }
 
-.post-carousel__btn--prev,
-.kindred-btn--prev {
+.post-carousel__btn--prev {
   position: absolute;
   top: -1rem;
   right: -3.5rem;
   z-index: 11;
 }
 
-.post-carousel__btn--next,
-.kindred-btn--next {
+.kindred-btn--prev {
+  position: absolute;
+  top: -1rem;
+  right: -2.5rem;
+  z-index: 11;
+}
+
+.post-carousel__btn--next {
   position: absolute;
   bottom: -1.5rem;
   right: -3.5rem;
   z-index: 3;
 }
 
-.post-carousel__btn--prev svg,
-.post-carousel__btn--next svg {
-  width: 1.5rem;
-  height: 1.5rem;
+.kindred-btn--next {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -2.5rem;
+  z-index: 3;
 }
 
 .post-scrollbar {
@@ -534,6 +540,11 @@ footer {
 .resources-frame .post-carousel__btn--next,
 .kindred-frame .kindred-btn--next {
   bottom: 0.625rem;
+}
+
+.resources-frame .post-carousel__btn--prev,
+.resources-frame .post-carousel__btn--next {
+  right: -2.5rem;
 }
 
 /* Scroll area */
