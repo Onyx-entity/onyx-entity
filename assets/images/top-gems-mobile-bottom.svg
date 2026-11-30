@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 80" width="284" height="80" shape-rendering="crispEdges">
+  <defs>
+    <g id="gem">
+      <rect x="2" y="0" width="12" height="4"/>
+      <rect x="0" y="4" width="16" height="4"/>
+      <rect x="2" y="8" width="12" height="4"/>
+      <rect x="6" y="12" width="4" height="4"/>
+      <rect x="4" y="4" width="4" height="4" fill="#ffffff" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <use href="#gem" transform="translate(22,32)" fill="#000000"/>
+  <use href="#gem" transform="translate(78,32)" fill="#000000"/>
+  <use href="#gem" transform="translate(134,32)" fill="#000000"/>
+  <use href="#gem" transform="translate(190,32)" fill="#000000"/>
+  <use href="#gem" transform="translate(246,32)" fill="#000000"/>
+</svg>

@@ -753,6 +753,12 @@ footer {
     font-size: 1.2rem;
   }
 
+  main,
+  .blog-main {
+    background-image: url("/assets/images/top-gems-mobile.svg"), url("/assets/images/top-gems-mobile-bottom.svg");
+    background-size: auto 80px, auto 80px;
+  }
+
   .blog-main::before {
     right: 0;
   }
@@ -762,11 +768,21 @@ footer {
   }
 
   .resources-main::before,
+  .kindred-main::before {
+    background-image: url("/assets/images/top-gems-mobile.svg"), url("/assets/images/top-gems-mobile-bottom.svg");
+    background-size: auto 80px, auto 80px;
+  }
+
   .resources-main::after,
-  .kindred-main::before,
   .kindred-main::after {
     left: 0;
     right: 0;
+    background-image:
+      url("/assets/images/top-gems-mobile.svg"),
+      linear-gradient(#E7DEFF, #E7DEFF),
+      url("/assets/images/top-gems-mobile-bottom.svg"),
+      linear-gradient(#E7DEFF, #E7DEFF);
+    background-size: auto 80px, 100% 4rem, auto 80px, 100% 3rem;
   }
 
   .resources-heading,
