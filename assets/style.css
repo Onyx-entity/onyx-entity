@@ -689,6 +689,8 @@ footer {
   body {
     background-image: none;
     position: relative;
+    display: flex;
+    flex-direction: column;
   }
 
   body::before {
@@ -892,6 +894,7 @@ footer {
   }
 
   footer {
+    margin-top: auto;
     margin-bottom: 7rem;
   }
 }
