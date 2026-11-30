@@ -371,6 +371,10 @@ footer {
   height: 1.5rem;
 }
 
+.post-carousel .post-scrollbar {
+  top: 2.75rem;
+}
+
 .blog-main {
   --panel-bleed: 0.25rem;
   background-color: transparent;
@@ -507,6 +511,7 @@ footer {
   grid-template-columns: 1fr 9rem;
   gap: 1rem;
   align-items: start;
+  padding-right: 5rem;
 }
 
 .resources-frame .post-scrollbar,
@@ -565,10 +570,13 @@ footer {
   position: sticky;
   top: 1rem;
   align-self: start;
-  width: auto;
+  width: 9rem;
+  max-width: 100%;
   margin: 1rem 0 0;
   padding: 0;
+  box-sizing: border-box;
   text-align: center;
+  justify-self: center;
   z-index: 12;
 }
 
@@ -580,6 +588,7 @@ footer {
   justify-content: center;
   gap: 0.75rem;
   list-style: none;
+  width: 100%;
   margin: 0;
   padding: 0;
 }
