@@ -747,9 +747,12 @@ footer {
 
   main {
     padding: 1.25rem;
+    background-position: center -12px, center calc(100% + 16px);
   }
 
-  main h2 {
+  main h2, .blog-main h2 {
+    position: relative;
+    top: 0.25rem;
     font-size: 1.2rem;
   }
 
@@ -759,12 +762,23 @@ footer {
     background-size: auto 80px, auto 80px;
   }
 
+  .carousel {
+    top: -1.25rem;
+  }
+
+  .carousel-track {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    scroll-padding-left: 0.25rem;
+  }
+
   .blog-main::before {
     right: 0;
   }
 
   .blog-main {
     --panel-bleed: clamp(0.75rem, 4vw, 1rem);
+    background-position: calc(50% - 0.5rem) -12px, calc(50% - 0.5rem) calc(100% + 16px);
   }
 
   .resources-main::before,
