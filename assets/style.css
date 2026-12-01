@@ -686,6 +686,7 @@ footer {
 
 @media (max-width: 600px) {
 
+  /* ---------- Base ---------- */
   body {
     background-image: none;
     position: relative;
@@ -701,7 +702,12 @@ footer {
     background: url("/assets/images/background.svg") center bottom / cover no-repeat;
   }
 
-  /* Navigation */
+  footer {
+    margin-top: auto;
+    margin-bottom: 7rem;
+  }
+
+  /* ---------- Navigation ---------- */
   .site-nav {
     gap: 0.5rem;
     padding-bottom: 0.25rem;
@@ -715,7 +721,7 @@ footer {
     border-radius: 7px;
   }
 
-  /* Header */
+  /* ---------- Header ---------- */
   header h1 {
     display: inline-block;
     background-color: #000000;
@@ -735,7 +741,7 @@ footer {
     text-wrap: balance;
   }
 
-  /* Containers: no negative offsets that push past the viewport */
+  /* ---------- Shared containers ---------- */
   main,
   .blog-main,
   .resources-main,
@@ -745,19 +751,36 @@ footer {
     max-width: 100%;
   }
 
-  main {
-    padding: 1.25rem;
+  main,
+  .blog-main {
     background-position: center -12px, center calc(100% + 16px);
     background-image: url("/assets/images/top-gems-mobile.svg"), url("/assets/images/top-gems-mobile-bottom.svg");
     background-size: auto 80px, auto 80px;
   }
 
-  main h2 {
+  main {
+    padding: 1.25rem;
+  }
+
+  .blog-main {
+    --panel-bleed: clamp(0.75rem, 4vw, 1rem);
+  }
+
+  main h2,
+  .blog-main h2 {
     position: relative;
     top: 0.25rem;
+  }
+
+  main h2 {
     font-size: 1.2rem;
   }
 
+  .blog-main h2 {
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Index carousel ---------- */
   .carousel {
     top: -1.25rem;
   }
@@ -768,22 +791,21 @@ footer {
     scroll-padding-left: 0.25rem;
   }
 
+  /* ---------- Blog ---------- */
   .blog-main::before {
-    right: 0;
     left: 0;
+    right: 0;
   }
 
-  .blog-main {
-    --panel-bleed: clamp(0.75rem, 4vw, 1rem);
-    background-position: center -12px, center calc(100% + 16px);
-    background-image: url("/assets/images/top-gems-mobile.svg"), url("/assets/images/top-gems-mobile-bottom.svg");
-    background-size: auto 80px, auto 80px;
+  .post-carousel__track {
+    width: calc(100% - 3.5rem);
+    height: 26rem;
   }
 
-  .blog-main h2 {
-    position: relative;
-    top: 0.25rem;
-    font-size: 1.1rem;
+  .blog-main .post-carousel__track {
+    height: 18.7rem;
+    margin-bottom: 0.3rem;
+    left: -2rem;
   }
 
   .blog-main .post-carousel__btn--prev {
@@ -803,12 +825,34 @@ footer {
     height: auto;
   }
 
-  .blog-main .post-carousel__track {
-    height: 18.7rem;
-    margin-bottom: 0.3rem;
-    left: -2rem;
+  .post-carousel__btn--prev,
+  .post-carousel__btn--next,
+  .kindred-btn--prev,
+  .kindred-btn--next {
+    right: 0.5rem;
   }
 
+  .post-scrollbar {
+    right: 0.5rem;
+  }
+
+  .post-card {
+    height: auto;
+  }
+
+  .post-card__inner {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .post-card__date {
+    padding-right: 0;
+    padding-bottom: 0.5rem;
+    border-right: none;
+    border-bottom: 2px solid #000000;
+  }
+
+  /* ---------- Resources and Kindred: backgrounds ---------- */
   .resources-main::before,
   .kindred-main::before {
     background-image: url("/assets/images/top-gems-mobile.svg"), url("/assets/images/top-gems-mobile-bottom.svg");
@@ -832,7 +876,7 @@ footer {
     font-size: 1.1rem;
   }
 
-  /* Index moves above the list as a wrapping row */
+  /* ---------- Resources and Kindred: layout ---------- */
   .resources-frame,
   .kindred-frame {
     grid-template-columns: 1fr;
@@ -863,7 +907,6 @@ footer {
     padding: 0 0.75rem;
   }
 
-  /* Scroll list: panel is translucent so the background shows through */
   .resources-scroll,
   .kindred-scroll {
     grid-column: 1;
@@ -888,7 +931,7 @@ footer {
     height: 4.5rem;
   }
 
-  /* Rail and arrows sit inside the panel edge */
+  /* Rail and arrows inside the panel edge */
   .resources-frame .post-scrollbar,
   .kindred-frame .kindred-scrollbar {
     right: 0.25rem;
@@ -908,56 +951,13 @@ footer {
     top: -3.5rem;
   }
 
-  /* Blog carousel */
-  .post-carousel__track {
-    width: calc(100% - 3.5rem);
-    height: 26rem;
-  }
-
-  .post-carousel__btn--prev,
-  .post-carousel__btn--next,
-  .kindred-btn--prev,
-  .kindred-btn--next {
-    right: 0.5rem;
-  }
-
-  .post-scrollbar {
-    right: 0.5rem;
-  }
-
-  .post-card {
-    height: auto;
-  }
-
-  .post-card__inner {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-
-  .post-card__date {
-    padding-right: 0;
-    padding-bottom: 0.5rem;
-    border-right: none;
-    border-bottom: 2px solid #000000;
-  }
-
-  /* Index cards */
-  .carousel-track .card {
-    flex-basis: 100%;
-  }
-
-  /* Legacy class used by some templates */
+  /* ---------- Legacy and misc ---------- */
   .frame {
     grid-template-columns: 1fr;
   }
-
-  footer {
-    margin-top: auto;
-    margin-bottom: 7rem;
-  }
 }
 
-/* Tablet and narrow desktop */
+/* ---------- Tablet and narrow desktop ---------- */
 @media (max-width: 700px) {
   .carousel-track .card {
     flex-basis: 100%;
