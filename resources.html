@@ -33,16 +33,17 @@ permalink: /resources/
 
       <div class="resources-frame" data-scroll-root>
 
-        <nav class="resources-index site-nav" aria-label="Resource categories">
-          <ul>
-            {% assign groups = site.data.resources | group_by: "category" %}
-            {% for group in groups %}
-            <li><a href="#{{ group.name | slugify }}">{{ group.name }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-
         <div class="resources-scroll" data-scroll-track tabindex="0">
+
+          <nav class="resources-index site-nav" aria-label="Resource categories">
+            <ul>
+              {% assign groups = site.data.resources | group_by: "category" %}
+              {% for group in groups %}
+              <li><a href="#{{ group.name | slugify }}">{{ group.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </nav>
+
           {% for group in groups %}
           <details class="resource-group" id="{{ group.name | slugify }}" open>
             <summary><h3>{{ group.name }}</h3></summary>
@@ -64,6 +65,7 @@ permalink: /resources/
             </ul>
           </details>
           {% endfor %}
+
         </div>
 
         <button type="button" class="carousel-btn post-carousel__btn--prev" data-scroll-prev aria-label="Scroll up">

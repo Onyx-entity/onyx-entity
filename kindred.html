@@ -32,16 +32,17 @@ permalink: /kindred/
 
     <div class="kindred-frame" data-scroll-root>
 
-      <nav class="kindred-index site-nav" aria-label="Kindred categories">
-        <ul>
-          {% assign groups = site.data.kindred | group_by: "category" %}
-          {% for group in groups %}
-          <li><a href="#{{ group.name | slugify }}">{{ group.name }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-
       <div class="kindred-scroll" data-scroll-track tabindex="0">
+
+        <nav class="kindred-index site-nav" aria-label="Kindred categories">
+          <ul>
+            {% assign groups = site.data.kindred | group_by: "category" %}
+            {% for group in groups %}
+            <li><a href="#{{ group.name | slugify }}">{{ group.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+
         {% for group in groups %}
         <details class="kindred-group" id="{{ group.name | slugify }}" open>
           <summary><h3>{{ group.name }}</h3></summary>
@@ -59,6 +60,7 @@ permalink: /kindred/
           </ul>
         </details>
         {% endfor %}
+
       </div>
 
       <button type="button" class="carousel-btn kindred-btn kindred-btn--prev" data-scroll-prev aria-label="Scroll up">
