@@ -614,6 +614,20 @@ footer {
   font-size: 0.85rem;
 }
 
+@media (min-width: 601px) {
+  .resources-index--inline,
+  .kindred-index--inline {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .resources-index--desktop,
+  .kindred-index--desktop {
+    display: none;
+  }
+}
+
 /* Groups and entries */
 .resource-group,
 .kindred-group {
@@ -819,7 +833,7 @@ footer {
   }
 
   .blog-main .post-scrollbar {
-    top: 6rem;
+    top: 6.15rem;
     bottom: 5rem;
     right: 1.075rem;
     height: auto;
@@ -862,7 +876,7 @@ footer {
   .kindred-main::before {
     background-image: url("/assets/images/top-gems-mobile.svg"), url("/assets/images/top-gems-mobile-bottom.svg");
     background-size: auto 80px, auto 80px;
-    background-position: center top, center calc(100% + 16px);
+    background-position: center -12px, center calc(100% + 16px);
     left: 0;
     right: 0;
   }
@@ -872,7 +886,7 @@ footer {
     background-image: url("/assets/images/top-gems-mobile.svg"),linear-gradient(#E7DEFF, #E7DEFF), url("/assets/images/top-gems-mobile-bottom.svg"),linear-gradient(#E7DEFF, #E7DEFF);
     background-size: auto 80px, 100% 4rem, auto 80px, 100% 3rem;
     background-position:
-      center top,
+      center -12px,
       center top,
       center calc(100% + 16px),
       center bottom;
@@ -882,6 +896,8 @@ footer {
 
   .resources-heading,
   .kindred-heading {
+    position: relative;
+    top: -0.5rem;
     font-size: 1.1rem;
   }
 
@@ -954,26 +970,26 @@ footer {
   /* Rail and arrows inside the panel edge */
   .resources-frame .post-scrollbar,
   .kindred-frame .kindred-scrollbar {
-    right: 2.1rem;
-    top: 4rem;
-    bottom: 6.25rem;
+    right: 2.3rem;
+    top: 3rem;
+    bottom: 7rem;
   }
 
   .resources-frame .post-carousel__btn--prev,
   .resources-frame .post-carousel__btn--next,
   .kindred-frame .kindred-btn--prev,
   .kindred-frame .kindred-btn--next {
-    right: 1rem;
+    right: 1.2rem;
   }
 
   .resources-frame .post-carousel__btn--prev,
   .kindred-frame .kindred-btn--prev {
-    top: 0.25rem;
+    top: -0.575rem;
   }
 
   .resources-frame .post-carousel__btn--next,
   .kindred-frame .kindred-btn--next {
-    bottom: 2.75rem;
+    bottom: 3.5rem;
   }
 
   /* ---------- Legacy and misc ---------- */
