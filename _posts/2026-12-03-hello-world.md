@@ -12,4 +12,4 @@ It seems I'm not the only one feeling this need; there's been a growing trend of
 
 I'm not sure what the new internet is going to end up looking like. For now though, I have this website, and I'm looking for others who are like-minded to share this as a hub or waypoint; as a small part of something larger that can connect us all in a healthier and more equitable way. One thing's for sure, I sure as hell am not just going to keep handing these bourgeois assholes my hard work so they can keep getting richer while the rest of us rot in this dystopian capitalist hellscape. I'll be adding a couple of more pages and more content to this site over the next week or two, so if you've read this post and like what you're seeing so far...stay tuned. 
 
-- Onyx
+-- Onyx
