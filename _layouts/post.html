@@ -11,7 +11,7 @@ layout: none
   <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" sizes="any">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
 </head>
-<body>
+<body class="post-body">
 
   <header>
     <h1>Onyx World</h1>
@@ -25,19 +25,140 @@ layout: none
     <a href="/kindred/">Kindred</a>
   </nav>
 
-  <main>
-    <article>
-      <h2>{{ page.title }}</h2>
-      <p>
+  <main class="blog-main post-main">
+    <section class="post-carousel post-article" aria-labelledby="post-title">
+      <h2 id="post-title">{{ page.title }}</h2>
+      <p class="post-article__date">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
       </p>
-      {{ content }}
-    </article>
+
+      <button id="prevBtn" class="carousel-btn post-carousel__btn post-carousel__btn--prev" type="button" aria-label="Scroll up">
+        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
+        </svg>
+      </button>
+
+      <div class="post-article__scroll" id="postScroll" tabindex="0" aria-label="Article text">
+        <article class="post-article__body">
+          {{ content }}
+        </article>
+      </div>
+
+      <div class="post-scrollbar" id="postScrollbar" aria-hidden="true">
+        <div class="post-scrollbar__thumb" id="postThumb"></div>
+      </div>
+
+      <button id="nextBtn" class="carousel-btn post-carousel__btn post-carousel__btn--next" type="button" aria-label="Scroll down">
+        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
+        </svg>
+      </button>
+    </section>
   </main>
 
   <footer>
     <p>© 2026 Onyx World. All rights reserved.</p>
   </footer>
+
+  <script>
+  (function () {
+    const scrollArea = document.getElementById('postScroll');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const postScrollbar = document.getElementById('postScrollbar');
+    const postThumb = document.getElementById('postThumb');
+
+    if (!scrollArea || !prevBtn || !nextBtn || !postScrollbar || !postThumb) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+    function canScroll() {
+      return scrollArea.scrollHeight > scrollArea.clientHeight + 1;
+    }
+
+    // Hide controls when the article fits without scrolling
+    if (!canScroll()) {
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      postScrollbar.hidden = true;
+      return;
+    }
+
+    // Move by about 80% of the visible height so no lines are skipped
+    function scrollStep() {
+      return Math.round(scrollArea.clientHeight * 0.8);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      scrollArea.scrollBy({ top: -scrollStep(), behavior: scrollBehavior });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      scrollArea.scrollBy({ top: scrollStep(), behavior: scrollBehavior });
+    });
+
+    function updateButtons() {
+      const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+      prevBtn.disabled = scrollArea.scrollTop <= 1;
+      nextBtn.disabled = scrollArea.scrollTop >= maxScroll - 1;
+    }
+
+    function updateThumb() {
+      const viewHeight = scrollArea.clientHeight;
+      const contentHeight = scrollArea.scrollHeight;
+      const railHeight = postScrollbar.clientHeight - 4;
+      const minThumb = 24;
+
+      if (contentHeight <= viewHeight || railHeight <= 0) {
+        postThumb.style.display = 'none';
+        return;
+      }
+      postThumb.style.display = 'block';
+
+      const thumbHeight = Math.max(minThumb, (viewHeight / contentHeight) * railHeight);
+      const maxScroll = contentHeight - viewHeight;
+      const maxThumbTop = railHeight - thumbHeight;
+      const thumbTop = (scrollArea.scrollTop / maxScroll) * maxThumbTop;
+
+      postThumb.style.height = thumbHeight + 'px';
+      postThumb.style.transform = `translateY(${thumbTop}px)`;
+    }
+
+    function scrollToRailPosition(clientY) {
+      const rect = postScrollbar.getBoundingClientRect();
+      if (rect.height <= 0) return;
+      const ratio = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
+      const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+      scrollArea.scrollTop = Math.round(ratio * maxScroll);
+    }
+
+    let dragging = false;
+    postScrollbar.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      postScrollbar.setPointerCapture(e.pointerId);
+      scrollToRailPosition(e.clientY);
+    });
+    postScrollbar.addEventListener('pointermove', (e) => {
+      if (dragging) scrollToRailPosition(e.clientY);
+    });
+    postScrollbar.addEventListener('pointerup', () => { dragging = false; });
+    postScrollbar.addEventListener('pointercancel', () => { dragging = false; });
+
+    scrollArea.addEventListener('scroll', () => {
+      updateButtons();
+      updateThumb();
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateButtons();
+      updateThumb();
+    });
+
+    updateButtons();
+    updateThumb();
+  })();
+  </script>
 
 </body>
 </html>
