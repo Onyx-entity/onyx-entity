@@ -12,6 +12,16 @@ permalink: /
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" sizes="any">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -21,6 +31,14 @@ permalink: /
   </header>
 
   <nav class="site-nav" aria-label="Main">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+        <path fill="currentColor" d="M3 0h3v1H3z M2 1h2v1H2z M1 2h2v1H1z M1 3h2v1H1z M1 4h2v1H1z M1 5h2v1H1z M2 6h2v1H2z M3 7h3v1H3z"/>
+      </svg>
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+        <path fill="currentColor" d="M2 2h4v4H2z M3 0h2v1H3z M3 7h2v1H3z M0 3h1v2H0z M7 3h1v2H7z M1 1h1v1H1z M6 1h1v1H6z M1 6h1v1H1z M6 6h1v1H6z"/>
+      </svg>
+    </button>
     <a href="/">Home</a>
     <a href="/blog/">Blog</a>
     <a href="/resources/">Resources</a>
@@ -114,6 +132,33 @@ permalink: /
     prevBtn.addEventListener('click', () => scrollByCard(-1));
     nextBtn.addEventListener('click', () => scrollByCard(1));
   })();
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+
+      function isDark() {
+        return root.getAttribute('data-theme') === 'dark';
+      }
+
+      function syncButton() {
+        var dark = isDark();
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      btn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncButton();
+      });
+
+      syncButton();
+    })();
   </script>
 
 </body>
