@@ -1008,6 +1008,21 @@ footer {
     scroll-padding-left: 0.25rem;
   }
 
+  .carousel-track .card {
+    height: 20rem;
+  }
+
+  .card img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
   /* ---------- Blog ---------- */
   .blog-main::before {
     left: 0;
