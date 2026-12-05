@@ -890,6 +890,45 @@ footer {
 }
 
 /* =========================================================
+   11. Contact page (shares Resources and Kindred structure)
+   ========================================================= */
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contact-email__address {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.contact-copy {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  font: inherit;
+  color: #000000;
+  background-color: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-copy:hover,
+.contact-copy:focus-visible {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.contact-copy__status {
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+/* =========================================================
    11. Mobile (max-width: 600px)
    ========================================================= */
 

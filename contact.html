@@ -1,0 +1,106 @@
+---
+layout: none
+title: Contact
+permalink: /contact/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Onyx World</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+</head>
+<body>
+
+  <header>
+    <h1>Onyx World</h1>
+    <p>Welcome to my mystical realm of curiosities and absurdities. Enjoy your stay and please don't forget to flush.</p>
+  </header>
+
+  <nav class="site-nav">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/resources/">Resources</a>
+    <a href="/kindred/">Kindred</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+
+  <main class="kindred-main contact-main">
+
+    <h2 class="kindred-heading">Contact</h2>
+
+    <div class="kindred-frame contact-frame" data-scroll-root>
+
+      <div class="kindred-scroll" data-scroll-track tabindex="0">
+
+        <section class="contact-section">
+            <p class="contact-intro">Have a question, a suggestion, or something you think belongs in the realm? Copy the address below into your email app and send me a message.</p>
+
+            <div class="contact-email">
+                <span class="contact-email__address" data-user="onyx-entity.uninjured836" data-domain="slmail.me">onyx-entity.uninjured836 [at] slmail [dot] me</span>
+                <button type="button" class="contact-copy" data-copy-email>Copy email</button>
+                <span class="contact-copy__status" aria-live="polite"></span>
+            </div>
+        </section>
+
+      </div>
+
+      <button type="button" class="carousel-btn kindred-btn kindred-btn--prev" data-scroll-prev aria-label="Scroll up">
+        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M3 0h2v8H3z M2 1h1v1H2z M5 1h1v1H5z M1 2h1v1H1z M6 2h1v1H6z M0 3h1v1H0z M7 3h1v1H7z"/>
+        </svg>
+      </button>
+
+      <button type="button" class="carousel-btn kindred-btn kindred-btn--next" data-scroll-next aria-label="Scroll down">
+        <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M3 0h2v8H3z M2 6h1v1H2z M5 6h1v1H5z M1 5h1v1H1z M6 5h1v1H6z M0 4h1v1H0z M7 4h1v1H7z"/>
+        </svg>
+      </button>
+
+      <div class="kindred-scrollbar" data-scroll-rail aria-hidden="true">
+        <div class="kindred-scrollbar__thumb" data-scroll-thumb></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Onyx World. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ '/assets/js/scroll-list.js' | relative_url }}" defer></script>
+
+  <script>
+    (function () {
+        var el = document.querySelector('.contact-email__address');
+        var button = document.querySelector('[data-copy-email]');
+        var status = document.querySelector('.contact-copy__status');
+        if (!el || !button) return;
+
+        var address = el.dataset.user + '@' + el.dataset.domain;
+        el.textContent = address;
+
+        button.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(address).then(function () {
+            status.textContent = 'Copied!';
+            }, function () {
+            status.textContent = 'Could not copy. Please select the address and copy it manually.';
+            });
+        } else {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            status.textContent = 'Address selected. Press Ctrl+C or Cmd+C to copy.';
+        }
+        });
+    })();
+  </script>
+
+</body>
+</html>
