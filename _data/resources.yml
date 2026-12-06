@@ -1,8 +1,8 @@
 - category: Software
-  title: Placeholder Tool A
-  url: https://example.com/tool-a
-  description: A short description of the tool and why it's useful.
-  checked: "2026-11-18"
+  title: Element / Matrix
+  url: https://matrix.org/try-matrix/
+  description: Element is a secure instant messaging app created by The Matrix.org Foundation. Great for users who need a privacy-focused, decentralised, and free communications platform. Element has call, video call, and group chat features, and can be reliably used as an alternative to data-harvesting apps like Whatsapp and Google Messages. 
+  checked: "2026-12-06"
 
 - category: Software
   title: Placeholder Tool B
