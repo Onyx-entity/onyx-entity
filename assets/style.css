@@ -868,12 +868,12 @@ footer {
   grid-template-columns: 6rem 1fr;
 }
 
-.resource-entry__image {
-  width: 6rem;
-  height: 6rem;
-  max-width: 100%;
+.resource-entry__icon {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
-  image-rendering: pixelated;
+  margin-bottom: 0.5rem;
 }
 
 .resource-entry a,
@@ -1306,9 +1306,9 @@ footer {
     grid-template-columns: 4.5rem 1fr;
   }
 
-  .resource-entry__image {
-    width: 4.5rem;
-    height: 4.5rem;
+  .resource-entry__icon {
+    width: 2rem;
+    height: 2rem;
   }
 
   /* Rail and arrows inside the panel edge */

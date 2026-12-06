@@ -53,10 +53,10 @@ permalink: /resources/
               {% for item in group.items %}
               <li class="resource-entry">
                 <div class="resource-entry__inner">
-                  {% if item.image %}
-                  <img src="{{ item.image | relative_url }}" alt="" class="resource-entry__image">
-                  {% endif %}
                   <div>
+                    {% if item.icon %}
+                    <img class="resource-entry__icon" src="{{ item.icon | relative_url }}" alt="" width="40" height="40" loading="lazy">
+                    {% endif %}
                     <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
                     <p>{{ item.description }}</p>
                     {% if item.checked %}<small>Last checked: {{ item.checked }}</small>{% endif %}
@@ -69,6 +69,7 @@ permalink: /resources/
           {% endfor %}
 
         </div>
+
 
         <nav class="resources-index resources-index--desktop site-nav" aria-label="Resource categories">
           <ul>
