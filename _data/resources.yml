@@ -6,11 +6,11 @@
   checked: "2026-12-06"
 
 - category: Software
-  title: Placeholder Tool B
-  url: https://example.com/tool-b
-  icon: /assets/images/resources/software.svg
-  description: A short description of the second tool.
-  checked: "2026-11-18"
+  title: Obsidian
+  url: https://obsidian.md
+  icon: /assets/images/resources/obsidian.svg
+  description: Obsidian is a note-taking app that lets you store, link, and visualize your ideas on your device. You can also sync, publish, and collaborate with Obsidian, and customize it with plugins and themes. Way better than your average note-taking app.
+  checked: "2026-12-06"
 
 - category: References
   title: Placeholder Reference
