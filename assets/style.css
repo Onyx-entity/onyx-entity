@@ -767,6 +767,12 @@ footer {
   -webkit-font-smoothing: antialiased;
 }
 
+.resources-scroll,
+.kindred-scroll p {
+  text-align: left;
+  margin-right: 1rem;
+}
+
 .resources-scroll::-webkit-scrollbar,
 .kindred-scroll::-webkit-scrollbar {
   display: none;
@@ -776,6 +782,11 @@ footer {
 .kindred-scroll:focus-visible {
   outline: 2px solid #000000;
   outline-offset: 2px;
+}
+
+.resources-intro {
+  text-align: left;
+  margin-right: 1rem;
 }
 
 /* Sticky index on the right */
@@ -1295,6 +1306,11 @@ footer {
     padding-left: 1rem;
     padding-right: 4rem;
     padding-bottom: 3.5rem;
+  }
+
+  .resources-intro {
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
   }
 
   .resource-group,

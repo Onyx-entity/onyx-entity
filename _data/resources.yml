@@ -3,14 +3,14 @@
   url: https://matrix.org/try-matrix/
   icon: /assets/images/resources/element.svg
   description: Element is a secure instant messaging app created by The Matrix.org Foundation. Great for users who need a privacy-focused, decentralised, and free communications platform. Element has call, video call, and group chat features, and can be reliably used as an alternative to data-harvesting apps like Whatsapp and Google Messages. 
-  checked: "2026-12-06"
+  checked: "2026-12-12"
 
 - category: Software
   title: Obsidian
   url: https://obsidian.md
   icon: /assets/images/resources/obsidian.svg
   description: Obsidian is a note-taking app that lets you store, link, and visualize your ideas on your device. You can also sync, publish, and collaborate with Obsidian, and customize it with plugins and themes. Way better than your average note-taking app.
-  checked: "2026-12-06"
+  checked: "2026-12-12"
 
 - category: Software
   title: Linux
@@ -30,10 +30,4 @@
   title: Placeholder Reference
   url: https://example.com/reference
   description: A short description of a key source.
-  checked: "2026-11-18"
-
-- category: Tips
-  title: Placeholder Tip
-  url: https://example.com/tip
-  description: A short description of a tip or guide.
   checked: "2026-11-18"
