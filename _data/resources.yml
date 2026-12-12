@@ -12,6 +12,20 @@
   description: Obsidian is a note-taking app that lets you store, link, and visualize your ideas on your device. You can also sync, publish, and collaborate with Obsidian, and customize it with plugins and themes. Way better than your average note-taking app.
   checked: "2026-12-06"
 
+- category: Software
+  title: Linux
+  url: https://www.linux.org/pages/download/
+  icon: /assets/images/resources/linux.svg
+  description: Linux is a family of operating systems (like Windows or Mac OS, but way better). Linux distros (or, 'versions') are freely available to download online, and it is open-source software. In my opinion, there is no longer any legitimate reason to not be using some distro of Linux or another, for the majority of computer users. There are many user-friendly distros out there now. Please do yourself a favor and try it if you haven't tried it yet, there are virtual machines you can download online to test out different operating systems if you want to. 
+  checked: "2026-12-12"
+
+- category: Software
+  title: Audacious
+  url: https://audacious-media-player.org/
+  icon: /assets/images/resources/audacious.svg
+  description: Audacious is a free and open source audio player, and it is mainly used here as an example of a great piece of software to create a music library with. The era of streaming services like Spotify and Apple Music is over, mostly because these huge streaming services end up treating both their consumers and musicians like dogshit. We have to stop paying these CEOs rent, and go back to building our own music libraries, where we can actually own copies of our favorite albums, and pay the artists directly. 
+  checked: "2026-12-12"
+
 - category: References
   title: Placeholder Reference
   url: https://example.com/reference
