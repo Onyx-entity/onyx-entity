@@ -26,8 +26,29 @@
   description: Audacious is a free and open source audio player, and it is mainly used here as an example of a great piece of software to create a music library with. The era of streaming services like Spotify and Apple Music is over, mostly because these huge streaming services end up treating both their consumers and musicians like dogshit. We have to stop paying these CEOs rent, and go back to building our own music libraries, where we can actually own copies of our favorite albums, and pay the artists directly. 
   checked: "2026-12-12"
 
+- category: News
+  title: Hasan Piker
+  url: https://www.twitch.tv/hasanabi
+  icon: /assets/images/resources/hasan.jpeg
+  description: Hasan Piker is a popular streamer and political commentator who I've followed since at least 2020. He covers a wide range of political topics mostly centered on the United States and notable international events. Definitely worth checking out his work even if you don't agree with some of his views because what matters more here is the exceptional quality of his news coverage.
+  checked: "2026-12-12"
+
+- category: News
+  title: Kyle Kulinski
+  url: https://www.youtube.com/@SecularTalk
+  icon: /assets/images/resources/kyle.jpg
+  description: Kyle Kulinski is a popular Youtuber and political commentator who I've followed since about 2015. He also covers a wide range of political topics mostly centered on the United States and notable international events. Kyle's news coverage style tends to be more direct and structured in the sense of "Here's what you need to know is going on, here's what I think about it," with minimal distractions.
+  checked: "2026-12-12"  
+
+- category: News
+  title: Democracy Now!
+  url: https://www.democracynow.org/
+  icon: /assets/images/resources/democracynow.jpg
+  description: Democracy Now! is a viewer-supported, independent global weekday news hour hosted by award-winning journalists Amy Goodman and Juan González, with Nermeen Shaikh as co-host and senior producer. Their style of news coverage is professional and of the highest caliber of journalistic integrity. If you need a good news source to tell your parents about, this is one of those.  
+  checked: "2026-12-12" 
+
 - category: References
   title: Placeholder Reference
   url: https://example.com/reference
-  description: A short description of a key source.
+  description: A placeholder entry for a reference to a specific piece of information.
   checked: "2026-11-18"
