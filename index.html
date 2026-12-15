@@ -160,5 +160,259 @@ permalink: /
     })();
   </script>
 
+  <script>
+    (function () {
+      const area = document.querySelector('main');
+      if (!area) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const COLS = 14, ROWS = 12, SCALE = 3;
+      const SIZE_W = COLS * SCALE, SIZE_H = ROWS * SCALE;
+      const PALETTE = { K: '#1a1a1a', G: '#3a3a3a', W: '#ffffff', Y: '#e8c547', P: '#f4a6b8', S: '#d8dce3' };
+
+      // Hand-drawn pixel frames. K = black, W = white, Y = eyes, P = pink nose/tongue, . = transparent
+      const walkA = [
+        "K.......K..K..",
+        "K.......KKKYK.",
+        "K.......KKKKKP",
+        "K.......KKKKKW",
+        "K.KKKKKKKKKKW.",
+        "KKKKKKKKKKKKW.",
+        "KKKKKKKKKKKWW.",
+        "KKKKWWWWKKWW..",
+        "KKKKK...KK.KK.",
+        "KK..KK..KK..KK",
+        "WW...WW.WW..WW"
+      ];
+      const walkB = [
+        "........K..K..",
+        ".KK.....KKKYK.",
+        "K.......KKKKKP",
+        "K.......KKKKKW",
+        "K.KKKKKKKKKKW.",
+        "KKKKKKKKKKKKW.",
+        "KKKKKKKKKKKWW.",
+        "KKKKWWWWWKKW..",
+        ".KKK.....KKK..",
+        ".KKK.....KKK..",
+        ".WWW.....WWW.."
+      ];
+      const sit = [
+        "...K......K...",
+        "...KKKKKKKK...",
+        "...KYKKKKYK...",
+        "...KKKWPWKK...",
+        "...KKKWWWKK...",
+        "...KKKWSWKK...",
+        ".KKKKKWWWKKKK.",
+        ".KKKKWWWWKKKK.",
+        ".KKKKKWWKKKKK.",
+        ".KKKKKWWKKKKK.",
+        ".WWKKKKKKKKWW.",
+        "..WW......WW.."
+      ];
+      const lick = [
+        "...K......K...",
+        "...KKKKKKKK...",
+        "...KYKKKKYK...",
+        "...KKKWPWKK...",
+        "...KKKWWPWKK..",
+        "...KKKWPGKKK..",
+        ".KKKKKWWWGKKK.",
+        ".KKKKWWWWKGKK.",
+        ".KKKKKWWKKKK..",
+        ".KKKKKWWKKKK..",
+        ".WWKKKKKKKKK..",
+        "..WW......WW.."
+      ];
+      const rest = [
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "....KKKKKK....",
+        "..KKKKKKKKK..K",
+        ".KKKKKKKKKKKKK",
+        "KKKKKKKGKKKKGK",
+        "KKKKKKKKKKPKKK",
+        "KKKKKKKKKWWWKK",
+        "KKKKKKKKKKSWKK",
+        "KKKKW.WW.WW.WW"
+      ];
+      const runUpA = [
+        "..WW......WW..",
+        "..KK..PP..KK..",
+        "..KK.KKKK.KK..",
+        "..KKKKKKKKKK..",
+        "...KKKKKKKK...",
+        "...KKKKKKKK...",
+        "...KKKKKKKK...",
+        "...KKKKKKKK...",
+        "...KKKKKKKK...",
+        "..KKK.K..KKK..",
+        ".KKK..KK..KKK.",
+        ".WWW......WWW."
+      ];
+      const runUpB = [
+        "..............",
+        "......PP......",
+        ".WW.KKKKKK.WW.",
+        ".KKKKKKKKKKKK.",
+        ".KKKKKKKKKKKK.",
+        "..KKKKKKKKKK..",
+        "...KKKKKKKK...",
+        "...KKKKKKKK...",
+        "..KKKKKKKKKK..",
+        "..WK...K..KW.",
+        "..WK..KK..KW..",
+        ".............."
+      ];
+    
+      // Rotating a sprite 180 degrees gives the matching downward frame
+      function rotate180(grid) {
+        return grid.slice().reverse().map(row => [...row].reverse().join(''));
+      }
+      const runDownA = rotate180(runUpA);
+      const runDownB = rotate180(runUpB);
+
+      const SPRITES = { walkA, walkB, sit, lick, rest, runUpA, runUpB, runDownA, runDownB };
+
+      // Build the clipping layer and the cat
+      const layer = document.createElement('div');
+      layer.className = 'cat-layer';
+      layer.setAttribute('aria-hidden', 'true');
+
+      const cat = document.createElement('div');
+      cat.className = 'roaming-cat';
+      cat.style.width = SIZE_W + 'px';
+      cat.style.height = SIZE_H + 'px';
+
+      const canvas = document.createElement('canvas');
+      canvas.width = COLS;
+      canvas.height = ROWS;
+      canvas.style.width = SIZE_W + 'px';
+      canvas.style.height = SIZE_H + 'px';
+      canvas.style.imageRendering = 'pixelated';
+      canvas.style.display = 'block';
+
+      cat.appendChild(canvas);
+      layer.appendChild(cat);
+      area.appendChild(layer);
+      const ctx = canvas.getContext('2d');
+
+      let shown = null;
+      function draw(name) {
+        if (name === shown) return;
+        shown = name;
+        ctx.clearRect(0, 0, COLS, ROWS);
+        SPRITES[name].forEach((row, r) => {
+          [...row].forEach((ch, c) => {
+            if (PALETTE[ch]) {
+              ctx.fillStyle = PALETTE[ch];
+              ctx.fillRect(c, r, 1, 1);
+            }
+          });
+        });
+      }
+
+      // State
+      let x = 20, y = 20, tx = x, ty = y, dir = 1;
+      const SPEED = 0.9; // pixels per frame
+      let state = 'walk', stateEnd = 0;
+      let legFrame = 0, nextLegAt = 0;
+      let lickStep = -1, nextLickAt = 0;
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+
+      function pickTarget() {
+        const maxX = Math.max(0, area.clientWidth - SIZE_W);
+        const maxY = Math.max(0, area.clientHeight - SIZE_H);
+        const MIN_RUN = 100; // minimum distance in pixels for a single run
+        let cx = 0, cy = 0;
+        for (let i = 0; i < 20; i++) { // try up to 20 random points
+          cx = Math.random() * maxX;
+          cy = Math.random() * maxY;
+          if (Math.hypot(cx - x, cy - y) >= MIN_RUN) break;
+        }
+        tx = cx;
+        ty = cy;
+      }
+
+      function startIdle(t) {
+        const r = Math.random();
+        if (r < 0.4) {
+          state = 'sit';
+          stateEnd = t + rand(3000, 6000);
+        } else if (r < 0.7) {
+          state = 'lick';
+          stateEnd = Infinity; // the lick ends after its four licks, not on a timer
+          nextLickAt = t;
+          lickStep = -1;
+        } else {
+          state = 'rest';
+          stateEnd = t + rand(4000, 8000);
+        }
+      }
+
+      function loop(t) {
+        if (state === 'walk') {
+          const dx = tx - x, dy = ty - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < SPEED) {
+            x = tx;
+            y = ty;
+            if (Math.random() < 0.25) {
+              startIdle(t); // stop occasionally
+            } else {
+              pickTarget(); // keep running to a new far-off spot
+            }
+          } else {
+            x += (dx / dist) * SPEED;
+            y += (dy / dist) * SPEED;
+            const vertical = Math.abs(dy) > Math.abs(dx);
+            if (!vertical) dir = dx < 0 ? -1 : 1; // only flip sideways movement
+            if (t >= nextLegAt) {
+              legFrame ^= 1;
+              nextLegAt = t + 140;
+            }
+            if (vertical) {
+              if (dy < 0) draw(legFrame ? 'runUpB' : 'runUpA');
+              else draw(legFrame ? 'runDownB' : 'runDownA');
+            } else {
+              draw(legFrame ? 'walkB' : 'walkA');
+            }
+          }
+        } else {
+          if (t >= stateEnd) {
+            state = 'walk';
+            pickTarget();
+          } else if (state === 'sit') {
+            draw('sit');
+          } else if (state === 'rest') {
+            draw('rest');
+          } else if (state === 'lick') {
+            if (t >= nextLickAt) {
+              lickStep++;
+              nextLickAt = t + 350;
+            }
+            if (lickStep >= 8) { // 4 licks, each followed by a sit beat
+              state = 'walk';
+              pickTarget();
+            } else {
+              draw(lickStep % 2 === 0 ? 'lick' : 'sit');
+            }
+          }
+        }
+
+        cat.style.transform = `translate(${x}px, ${y}px)`;
+        canvas.style.transform = `scaleX(${dir})`; // flip the sprite to face the direction of travel
+        requestAnimationFrame(loop);
+      }
+
+      pickTarget();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
 </body>
 </html>

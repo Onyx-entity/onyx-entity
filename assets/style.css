@@ -114,6 +114,20 @@ main h2 {
   font-size: 1.5rem;
 }
 
+.cat-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.roaming-cat {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 .index {
   margin-top: -0.5rem;
 }
@@ -195,8 +209,8 @@ footer {
   aspect-ratio: 16 / 9;
   height: auto;
   object-fit: scale-down;
-  background-color: #000000;
-  border-bottom: 2px solid #000000;
+  background-color: #252525;
+  border-bottom: 2px solid #252525;
 }
 
 .card-body {
