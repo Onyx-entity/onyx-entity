@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Living in Brasil pt.3
+title: "Living in Brasil pt.3"
 date: 2026-12-28
 ---
 
