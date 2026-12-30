@@ -26,6 +26,13 @@
   description: Audacious is a free and open source audio player, and it is mainly used here as an example of a great piece of software to create a music library with. The era of streaming services like Spotify and Apple Music is over, mostly because these huge streaming services end up treating both their consumers and musicians like dogshit. We have to stop paying these CEOs rent, and go back to building our own music libraries, where we can actually own copies of our favorite albums, and pay the artists directly. 
   checked: "2026-12-12"
 
+- category: Software
+  title: GIMP
+  url: https://www.gimp.org/
+  icon: /assets/images/resources/gimp.svg
+  description: GIMP is a free and open source raster graphics editor. I was never a fan of Photoshop since you basically have to pay Adobe rent to use it while they harvest a bunch of your data. I used Microsoft Paint back when I had a Windows PC, but that's way more limited so eventually I discovered GIMP; it's been sufficient for pretty much anything I've had to do in terms of editing images, so if you're looking for a general-use image editor, I definitely recommend checking it out. 
+  checked: "2026-12-30"
+
 - category: News
   title: Hasan Piker
   url: https://www.twitch.tv/hasanabi
